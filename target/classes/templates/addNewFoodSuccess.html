@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="th" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>ผลการเพิ่มอาหาร</title>
+  <style>
+    body { font-family:Tahoma, sans-serif; margin:24px; }
+    a { color:#3366cc; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <h3>เพิ่มอาหาร:</h3>
+  <p>ชื่อ: <b th:text="${food.name}"></b></p>
+  <p>ประเภท: <span th:text="${food.type}"></span></p>
+  <p>
+    คุณค่า:
+    <span th:if="${food.nutrientProtein}">โปรตีน </span>
+    <span th:if="${food.nutrientCarb}">คาร์โบไฮเดรต </span>
+    <span th:if="${food.nutrientFat}">ไขมัน </span>
+    <span th:if="${food.nutrientVitamin}">วิตามิน </span>
+  </p>
+  <p><span th:text="${food.spicy}"></span> ราคา <span th:text="${#numbers.formatDecimal(food.price,1,2)}"></span> บาท</p>
+
+  <p>
+    <a th:href="@{'/food/' + ${food.id} + '/edit'}">แก้ไขอาหาร</a> |
+    <a th:href="@{/}">home</a>
+  </p>
+</body>
+</html>

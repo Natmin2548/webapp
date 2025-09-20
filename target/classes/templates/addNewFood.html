@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>เพิ่มอาหาร</title>
+  <style>
+    body { font-family: Tahoma, sans-serif; margin: 24px; }
+    label { display:block; margin:6px 0; }
+    fieldset { margin-top:10px; }
+    .actions { margin-top:12px; }
+  </style>
+</head>
+<body>
+<h2>เพิ่มอาหาร</h2>
+
+<form th:action="@{/food}" th:object="${food}" method="post">
+  <label>ชื่อ:
+    <input type="text" th:field="*{name}" required>
+  </label>
+
+  <label>ประเภท:
+    <select th:field="*{type}">
+      <option value="ยำ">ยำ</option>
+      <option value="ผัด">ผัด</option>
+    </select>
+  </label>
+
+  <fieldset>
+    <legend>สารอาหารสำคัญ:</legend>
+    <label><input type="checkbox" th:field="*{nutrientProtein}"> โปรตีน</label>
+    <label><input type="checkbox" th:field="*{nutrientFat}"> ไขมัน</label>
+    <label><input type="checkbox" th:field="*{nutrientVitamin}"> วิตามิน</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>รสเผ็ด:</legend>
+    <label><input type="radio" th:field="*{spicy}" value="ไม่เผ็ด"> ไม่เผ็ด</label>
+    <label><input type="radio" th:field="*{spicy}" value="เผ็ดน้อย"> เผ็ดน้อย</label>
+    <label><input type="radio" th:field="*{spicy}" value="เผ็ดมาก"> เผ็ดมาก</label>
+  </fieldset>
+
+  <label>ราคา (บาท):
+    <input type="number" step="0.01" th:field="*{price}">
+  </label>
+
+  <div class="actions">
+    <button type="submit">เพิ่มอาหาร</button>
+    <a th:href="@{/}">home</a>
+  </div>
+</form>
+</body>
+</html>
